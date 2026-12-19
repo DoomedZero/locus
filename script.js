@@ -15,6 +15,7 @@ const cx = size / 2;
 const cy = size / 2;
 const minSafeRadius = size * 0.1;
 
+let state = "idle";
 let points = [];
 
 function setStroke() {
@@ -39,7 +40,19 @@ function setGuide() {
 
     ctx.restore();
 }
+
+function setHUD() {
+    ctx.save();
+    ctx.font = "600 15px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#111";
+    ctx.fillText("Draw a circle around the dot", cx, 30);
+
+    ctx.restore();
+}
+
 setGuide();
+setHUD();
 
 function samplePoint(e) {
     const rect = canvas.getBoundingClientRect();
@@ -59,6 +72,7 @@ canvas.addEventListener("pointerdown", (e) => {
     points = [];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     setGuide();
+    setHUD();
 
     isDrawing = true;
     const { x, y } = samplePoint(e);
