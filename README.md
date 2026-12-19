@@ -13,14 +13,18 @@ so please excuse me
 - The project is 5 hours only (-300 coins T^T), simply just draw a circle
 - Write your score in that approved message, :)
 
-## Features: 
+## AI Note
+- AI was mainly used for Scoring engine and connecting it
+- final tweaks for colours used AI too
+- (Website, Gemini)
+
+## Features
 
 - Draw a circle
 - Be rated for the circle (too harsh rating btw)
 - Try to reach 100 - (you can't, don't try much)
 
 ## Future Plans
-- Make those colors better
 - Make the scoring engine better
 - Harder modes- Blindfold, Flashez
 - More shapes
