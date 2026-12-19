@@ -3,6 +3,7 @@
 Locus means- "the set of all points that satisfies a specific rule or condition"
 lemme translate it to english for ya-
 "...Make a perfect circle"
+
 So you, yes you!
 "Can you make a perfect circle?"
 
@@ -12,13 +13,19 @@ So you, yes you!
 ## Terra Reviewers
 - As I had my exams spread across this week, which left today(Saturday) as my only day for work
 so please excuse me
-- The project is 5 hours only (-300 coins T^T), simply just draw a circle
+- The project is 6 hours only (-230 coins T^T)
+- Simply try to make a perfect circle
 - Write your score in that approved message, :)
 
 ## AI Note
 - AI was mainly used for Scoring engine and connecting it
 - final tweaks for colours used AI too
 - (Website, Gemini)
+
+## How to play?
+- Drag your mouse to draw
+- Try to make a close loop
+- yeah you just made a circle, now make it better
 
 ## Features
 
