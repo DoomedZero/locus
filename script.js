@@ -1,17 +1,11 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-let points = [];
-
-const size = window.innerHeight > window.innerWidth ? window.innerWidth : window.innerHeight;
-
+const size = Math.min(window.innerHeight, window.innerWidth);
 const dpr = window.devicePixelRatio || 1;
 
-canvas.width = size * dpr;
-canvas.height = size * dpr;
-
+canvas.width = Math.round(size * dpr);
+canvas.height = Math.round(size * dpr);
 canvas.style.width = `${size}px`;
 canvas.style.height = `${size}px`;
 
@@ -19,23 +13,34 @@ ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
 const cx = size / 2;
 const cy = size / 2;
+const minSafeRadius = size * 0.1;
 
-function set() {
+let points = [];
+
+function setStroke() {
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+}
+setStroke();
+
+function setGuide() {
+    ctx.save();
 
     ctx.fillStyle = 'lightyellow';
     ctx.beginPath();
-    ctx.arc(cx, cy, size * 0.10, 0, Math.PI * 2);
+    ctx.arc(cx, cy, minSafeRadius, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = 'red';
     ctx.beginPath();
-    ctx.arc(cx, cy, size * 0.010, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.01, 0, Math.PI * 2);
     ctx.fill();
+
+    ctx.restore();
 }
+setGuide();
 
-set();
-
-ctx.lineWidth = 4;
 let isDrawing = false;
 
 function getCoords(e) {
@@ -50,7 +55,7 @@ canvas.addEventListener("pointerdown", (e) => {
 
     points = [];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    set();
+    setGuide();
 
     isDrawing = true;
     const { x, y } = getCoords(e);
@@ -83,7 +88,6 @@ canvas.addEventListener("pointermove", (e) => {
 });
 
 function stopDrawing() {
-
     isDrawing = false;
     ctx.closePath();
 };
