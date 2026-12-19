@@ -49,10 +49,12 @@ function getCoords(e) {
 canvas.addEventListener("pointerdown", (e) => {
 
     pointer = [];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    set();
 
     isDrawing = true;
     const { x, y } = getCoords(e);
-    
+
     dx = x - cx
     dy = y - cy
 
@@ -80,13 +82,10 @@ canvas.addEventListener("pointermove", (e) => {
     ctx.stroke();
 });
 
-async function stopDrawing() {
-    
+function stopDrawing() {
+
     isDrawing = false;
     ctx.closePath();
-    await sleep(2000);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    set();
 };
 
 canvas.addEventListener("pointerup", stopDrawing);
