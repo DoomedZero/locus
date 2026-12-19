@@ -26,6 +26,8 @@ body {
     left: 10px;
     user-select: none;
     cursor: pointer;
+    padding: 3px 6px;
+    border: 1px solid var(--text);
 }
 
 div {
