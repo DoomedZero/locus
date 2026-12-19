@@ -11,6 +11,7 @@ lemme translate it to english for ya-
 - As I had my exams spread across this week, which left today(Saturday) as my only day for work
 so please excuse me
 - The project is only 5 hours (-300 coins), simply just draw a circle
+- Write your score in that approved message, :)
 
 ## Features: 
 
