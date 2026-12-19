@@ -3,7 +3,7 @@ const ctx = canvas.getContext("2d");
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-points = [];
+let points = [];
 
 const size = window.innerHeight > window.innerWidth ? window.innerWidth : window.innerHeight;
 
@@ -17,8 +17,8 @@ canvas.style.height = `${size}px`;
 
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-cx = size / 2;
-cy = size / 2;
+const cx = size / 2;
+const cy = size / 2;
 
 function set() {
 
@@ -48,7 +48,7 @@ function getCoords(e) {
 
 canvas.addEventListener("pointerdown", (e) => {
 
-    pointer = [];
+    points = [];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     set();
 
@@ -61,7 +61,7 @@ canvas.addEventListener("pointerdown", (e) => {
     r = Math.hypot(dx, dy);
     angle = Math.atan2(dy, dx)
 
-    pointer.push({ x, y, r, angle });
+    points.push({ x, y, r, angle });
     ctx.beginPath();
     ctx.moveTo(x, y);
 });
@@ -77,7 +77,7 @@ canvas.addEventListener("pointermove", (e) => {
     r = Math.hypot(dx, dy);
     angle = Math.atan2(dy, dx)
 
-    pointer.push({ x, y, r, angle });
+    points.push({ x, y, r, angle });
     ctx.lineTo(x, y);
     ctx.stroke();
 });
