@@ -1,6 +1,6 @@
 :root {
     --bg: white;
-    --text: black;
+    --text: #111;
 }
 
 [data-theme="dark"] {
@@ -15,7 +15,7 @@
 }
 
 body {
-    font-family: sans-serif;
+    font-family: system-ui, -apple-system, sans-serif;
     background-color: var(--bg);
     color: var(--text);
 }
@@ -24,8 +24,6 @@ body {
     position: absolute;
     top: 10px;
     left: 10px;
-    font-style: italic;
-    font-family: monospace;
     user-select: none;
     cursor: pointer;
 }

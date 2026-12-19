@@ -1,5 +1,6 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
+const root = document.documentElement;
 
 const size = Math.min(window.innerWidth, window.innerHeight);
 const dpr = window.devicePixelRatio || 1;
@@ -18,17 +19,23 @@ const minSafeRadius = size * 0.1;
 let state = "idle";
 let points = [];
 let activePointerId = null;
+let lastResult = null;
 let lastStatus = { label: "Draw a circle around the dot", detail: "" };
+let ink = "#111";
+
+function getInk() {
+    return getComputedStyle(root).getPropertyValue("--text").trim() || "#111";
+}
 
 function setGuide() {
     ctx.save();
 
-    ctx.fillStyle = 'lightyellow';
+    ctx.fillStyle = "lightyellow";
     ctx.beginPath();
     ctx.arc(cx, cy, minSafeRadius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = 'red';
+    ctx.fillStyle = "red";
     ctx.beginPath();
     ctx.arc(cx, cy, size * 0.01, 0, Math.PI * 2);
     ctx.fill();
@@ -36,14 +43,14 @@ function setGuide() {
     ctx.restore();
 }
 
-function drawStroke(pts, color = "#111") {
+function drawStroke(pts, color = ink) {
     if (pts.length < 2) return;
     ctx.save();
 
     ctx.lineWidth = 4;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    
+
     ctx.strokeStyle = color;
     ctx.beginPath();
     ctx.moveTo(pts[0].x, pts[0].y);
@@ -58,25 +65,27 @@ function setHud() {
     ctx.save();
     ctx.font = "600 15px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillStyle = state === "failed" ? "#b91c1c" : "#111";
+    ctx.fillStyle = state === "failed" ? "#b91c1c" : ink;
     ctx.fillText(lastStatus.label, cx, 30);
 
     if (lastStatus.detail) {
         ctx.font = "400 13px system-ui, -apple-system, sans-serif";
-        ctx.fillStyle = "#4b5563";
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.65;
         ctx.fillText(lastStatus.detail, cx, 50);
     }
     ctx.restore();
 }
 
-function renderScene(result = null) {
+function renderScene(result = lastResult) {
     ctx.clearRect(0, 0, size, size);
     setGuide();
 
     if (result && Number.isFinite(result.meanR)) {
         ctx.save();
         ctx.setLineDash([6, 6]);
-        ctx.strokeStyle = "rgba(17, 17, 17, 0.25)";
+        ctx.strokeStyle = ink;
+        ctx.globalAlpha = 0.25;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(cx, cy, result.meanR, 0, Math.PI * 2);
@@ -85,9 +94,14 @@ function renderScene(result = null) {
     }
 
     const strokeColor =
-        state === "failed" ? "#dc2626" : state === "scored" ? "#15803d" : "#111";
+        state === "failed" ? "#dc2626" : state === "scored" ? "#15803d" : ink;
     drawStroke(points, strokeColor);
     setHud();
+}
+
+function syncTheme() {
+    ink = getInk();
+    renderScene();
 }
 
 function samplePoint(e) {
@@ -106,7 +120,6 @@ function isOutOfBounds(pt) {
 }
 
 function scoreCircle(pts) {
-
     let sweep = 0;
     let sumR = 0;
     for (let i = 0; i < pts.length; i++) {
@@ -159,6 +172,7 @@ function scoreCircle(pts) {
 
 function failAttempt(label, detail) {
     state = "failed";
+    lastResult = null;
     lastStatus = { label, detail };
     renderScene();
 }
@@ -168,6 +182,7 @@ canvas.addEventListener("pointerdown", (e) => {
     canvas.setPointerCapture(e.pointerId);
 
     points = [];
+    lastResult = null;
     state = "drawing";
     lastStatus = { label: "Keep going…", detail: "" };
 
@@ -220,6 +235,7 @@ function finishPointer(e, cancelled = false) {
     }
 
     state = "scored";
+    lastResult = result;
     lastStatus = { label: `${result.score} / 100`, detail: result.detail };
     renderScene(result);
 }
@@ -227,4 +243,9 @@ function finishPointer(e, cancelled = false) {
 canvas.addEventListener("pointerup", (e) => finishPointer(e, false));
 canvas.addEventListener("pointercancel", (e) => finishPointer(e, true));
 
-renderScene();
+new MutationObserver(syncTheme).observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+});
+
+syncTheme();

@@ -22,12 +22,10 @@
         const logo = document.getElementById('logo');
         const doc = document.documentElement;
 
-        logo.addEventListener('click', () => {
-            const currentTheme = doc.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-            doc.setAttribute('data-theme', newTheme);
-        })
+        logo.addEventListener("click", () => {
+            const next = doc.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            doc.setAttribute("data-theme", next);
+        });
     </script>
 </body>
 
