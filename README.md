@@ -3,6 +3,8 @@
 Locus means- "the set of all points that satisfies a specific rule or condition"
 lemme translate it to english for ya-
 "...Make a perfect circle"
+So you, yes you!
+"Can you make a perfect circle?"
 
 ![Dark theme](img/dark.png)
 ![Light theme](img/light.png)

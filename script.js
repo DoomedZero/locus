@@ -20,7 +20,7 @@ let state = "idle";
 let points = [];
 let activePointerId = null;
 let lastResult = null;
-let lastStatus = { label: "Draw a circle around the dot", detail: "" };
+let lastStatus = { label: "Dot : Draw a circle around the me!", detail: "" };
 let ink = "#111";
 
 function getInk() {
@@ -184,14 +184,14 @@ canvas.addEventListener("pointerdown", (e) => {
     points = [];
     lastResult = null;
     state = "drawing";
-    lastStatus = { label: "Keep going…", detail: "" };
+    lastStatus = { label: "Dot : Keep going…", detail: "" };
 
     const pt = samplePoint(e);
     points.push(pt);
     renderScene();
 
     if (pt.r < minSafeRadius) {
-        failAttempt("Too close", "Stay outside the yellow zone");
+        failAttempt("Dot : Not too close bud", "Stay outside the danger zone");
     }
 });
 
@@ -200,12 +200,12 @@ canvas.addEventListener("pointermove", (e) => {
 
     const pt = samplePoint(e);
     if (isOutOfBounds(pt)) {
-        failAttempt("Try again", "Stroke left the square");
+        failAttempt("Dot : Not too far", "Stroke left the mainland");
         return;
     }
 
     if (pt.r < minSafeRadius) {
-        failAttempt("Too close", "Stay outside the yellow zone");
+        failAttempt("Dot : Not too close bud", "Stay outside the danger zone");
         return;
     }
 
@@ -223,14 +223,14 @@ function finishPointer(e, cancelled = false) {
     if (state !== "drawing") return;
 
     if (cancelled) {
-        failAttempt("Try again", "Pointer interrupted");
+        failAttempt("Dot : ... ", "Thou hast been interrupted");
         return;
     }
 
     const result = scoreCircle(points);
 
     if (!result.valid) {
-        failAttempt("Try again", "");
+        failAttempt("Dot : Try again", "Tatakae Tatakae Tatakae Tatakae");
         return;
     }
 
