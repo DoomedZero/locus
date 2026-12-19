@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -10,12 +10,25 @@
 
 <body>
 
+    <h1 id="logo">locus</h1>
+
     <div>
         <canvas id="canvas">
         </canvas>
     </div>
 
     <script src="script.js"></script>
+    <script>
+        const logo = document.getElementById('logo');
+        const doc = document.documentElement;
+
+        logo.addEventListener('click', () => {
+            const currentTheme = doc.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            doc.setAttribute('data-theme', newTheme);
+        })
+    </script>
 </body>
 
 </html>
