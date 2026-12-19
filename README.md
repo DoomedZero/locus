@@ -10,7 +10,7 @@ lemme translate it to english for ya-
 ## Terra Reviewers
 - As I had my exams spread across this week, which left today(Saturday) as my only day for work
 so please excuse me
-- The project is only 5 hours (-300 coins), simply just draw a circle
+- The project is 5 hours only (-300 coins T^T), simply just draw a circle
 - Write your score in that approved message, :)
 
 ## Features: 
@@ -18,6 +18,14 @@ so please excuse me
 - Draw a circle
 - Be rated for the circle (too harsh rating btw)
 - Try to reach 100 - (you can't, don't try much)
+
+## Future Plans
+- Make those colors better
+- Make the scoring engine better
+- Harder modes- Blindfold, Flashez
+- More shapes
+- Stats
+- Leaderboard
 
 ## How to run?
 - Open demo link
