@@ -30,12 +30,12 @@ function getInk() {
 function setGuide() {
     ctx.save();
 
-    ctx.fillStyle = "lightyellow";
+    ctx.fillStyle = "rgba(245, 158, 11, 0.10)";
     ctx.beginPath();
     ctx.arc(cx, cy, minSafeRadius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "red";
+    ctx.fillStyle = "#ef4444";
     ctx.beginPath();
     ctx.arc(cx, cy, size * 0.01, 0, Math.PI * 2);
     ctx.fill();
