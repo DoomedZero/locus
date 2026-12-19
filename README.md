@@ -4,11 +4,24 @@ Locus means- "the set of all points that satisfies a specific rule or condition"
 lemme translate it to english for ya-
 "...Make a perfect circle"
 
+![Dark theme](img/dark.png)
+![Light theme](img/light.png)
+
+## Terra Reviewers
+- As I had my exams spread across this week, which left today(Saturday) as my only day for work
+so please excuse me
+- The project is only 5 hours (-300 coins), simply just draw a circle
+
 ## Features: 
 
 - Draw a circle
 - Be rated for the circle (too harsh rating btw)
 - Try to reach 100 - (you can't, don't try much)
+
+## How to run?
+- Open demo link
+or
+- Run locally
 
 ## Technology
 
