@@ -41,15 +41,18 @@ function setGuide() {
 }
 setGuide();
 
-let isDrawing = false;
-
-function getCoords(e) {
+function samplePoint(e) {
     const rect = canvas.getBoundingClientRect();
-    return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top
-    };
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const dx = x - cx;
+    const dy = y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { x, y, r, angle };
 }
+
+let isDrawing = false;
 
 canvas.addEventListener("pointerdown", (e) => {
 
@@ -58,15 +61,11 @@ canvas.addEventListener("pointerdown", (e) => {
     setGuide();
 
     isDrawing = true;
-    const { x, y } = getCoords(e);
+    const { x, y } = samplePoint(e);
 
-    dx = x - cx
-    dy = y - cy
+    const pt = samplePoint(e);
+    points.push(pt);
 
-    r = Math.hypot(dx, dy);
-    angle = Math.atan2(dy, dx)
-
-    points.push({ x, y, r, angle });
     ctx.beginPath();
     ctx.moveTo(x, y);
 });
@@ -74,15 +73,11 @@ canvas.addEventListener("pointerdown", (e) => {
 canvas.addEventListener("pointermove", (e) => {
 
     if (!isDrawing) return;
-    const { x, y } = getCoords(e);
+    const { x, y } = samplePoint(e);
 
-    dx = x - cx
-    dy = y - cy
+    const pt = samplePoint(e);
+    points.push(pt);
 
-    r = Math.hypot(dx, dy);
-    angle = Math.atan2(dy, dx)
-
-    points.push({ x, y, r, angle });
     ctx.lineTo(x, y);
     ctx.stroke();
 });
