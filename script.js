@@ -17,18 +17,19 @@ canvas.style.height = `${size}px`;
 
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-function set() {
+cx = size / 2;
+cy = size / 2;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+function set() {
 
     ctx.fillStyle = 'lightyellow';
     ctx.beginPath();
-    ctx.arc(size / 2, size / 2, size * 0.10, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.10, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = 'red';
     ctx.beginPath();
-    ctx.arc(size / 2, size / 2, size * 0.010, 0, Math.PI * 2);
+    ctx.arc(cx, cy, size * 0.010, 0, Math.PI * 2);
     ctx.fill();
 }
 
@@ -46,26 +47,45 @@ function getCoords(e) {
 }
 
 canvas.addEventListener("pointerdown", (e) => {
+
     pointer = [];
+
     isDrawing = true;
     const { x, y } = getCoords(e);
-    pointer.push({ x, y });
+    
+    dx = x - cx
+    dy = y - cy
+
+    r = Math.hypot(dx, dy);
+    angle = Math.atan2(dy, dx)
+
+    pointer.push({ x, y, r, angle });
     ctx.beginPath();
     ctx.moveTo(x, y);
 });
 
 canvas.addEventListener("pointermove", (e) => {
+
     if (!isDrawing) return;
     const { x, y } = getCoords(e);
-    pointer.push({ x, y });
+
+    dx = x - cx
+    dy = y - cy
+
+    r = Math.hypot(dx, dy);
+    angle = Math.atan2(dy, dx)
+
+    pointer.push({ x, y, r, angle });
     ctx.lineTo(x, y);
     ctx.stroke();
 });
 
-async function stopDrawing () {
+async function stopDrawing() {
+    
     isDrawing = false;
     ctx.closePath();
     await sleep(2000);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     set();
 };
 
