@@ -1,8 +1,7 @@
 const canvas = document.getElementById("canvas");
+canvas.width = 960;
+canvas.height = 960;
 const ctx = canvas.getContext("2d");
-ctx.lineWidth = 4;
-
-let isDrawing = false;
 
 function drawCenter(x, y, radius, color) {
     ctx.fillStyle = color;
@@ -11,7 +10,10 @@ function drawCenter(x, y, radius, color) {
     ctx.fill();
 }
 
-drawCenter(960/2, 960/2, 8, "red");
+drawCenter(960 / 2, 960 / 2, 8, "red");
+
+ctx.lineWidth = 4;
+let isDrawing = false;
 
 function getCoords(e) {
     const rect = canvas.getBoundingClientRect();

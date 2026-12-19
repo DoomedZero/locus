@@ -4,8 +4,23 @@
     box-sizing: border-box;
 }
 
+body {
+    font-family: sans-serif;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+}
+
+.conatiner {
+    height: 100%;
+    aspect-ratio: 1 / 1;
+}
+
 canvas {
+    height: 100%;
+    aspect-ratio: 1 / 1;
     display: block;
-    margin-inline: auto;
     border: 1px solid black;
 }
